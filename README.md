@@ -65,11 +65,33 @@ npm install
 
 ---
 
-## 🛠️ Running the Application (Development)
+## 🛠️ Running the Application
 
-To run the full stack locally so that it is accessible to your computer and any mobile devices on the same Wi-Fi network:
+### 🚀 Production Mode (Recommended)
 
-### Start the Backend Server
+The easiest way to run the entire stack (Database, Backend, Frontend) is with Docker Compose. This automatically installs the system-level C++ dependencies for OpenCV and PaddleOCR without cluttering your host system.
+
+```bash
+# Start the full stack in detached mode
+docker compose up -d
+```
+
+- The application will be accessible at `http://localhost` (or your local IP: `http://192.168.x.x`).
+- The backend API runs internally and maps to port `8000`.
+- MongoDB mounts its data to a persistent Docker volume.
+- The PaddleOCR model is saved in a volume (`paddlex_data`) so it isn't repeatedly downloaded.
+
+To stop the application:
+
+```bash
+docker compose down
+```
+
+### 🛠️ Development Mode
+
+If you are a developer and wish to run the parts locally for debugging:
+
+**1. Start the Backend Server**
 
 ```bash
 cd backend/
@@ -78,7 +100,7 @@ uv run uvicorn main:app --host 0.0.0.0 --port 8000
 
 _The backend API will run at `http://your-local-ip:8000`._
 
-### Start the Frontend Server
+**2. Start the Frontend Server**
 
 ```bash
 cd frontend/

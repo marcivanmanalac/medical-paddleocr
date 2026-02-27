@@ -16,4 +16,14 @@ The application will be accessible at `http://localhost:5173` and on your local 
 
 > **Note:** For the full application to function, ensure the FastAPI backend is running simultaneously and MongoDB is started.
 
-For full architecture details, installation, and backend setup instructions, please see the **[Main Project README](../README.md)** located in the root directory.
+## Production Build
+
+To build the static files for production (e.g. to serve with Nginx) without using Docker:
+
+```bash
+npm run build
+```
+
+This generates a `dist/` directory that can be served by any static file server.
+
+For full architecture details, Docker instructions, and backend setup instructions, please see the **[Main Project README](../README.md)** located in the root directory.

@@ -2,15 +2,12 @@ import asyncio
 from motor.motor_asyncio import AsyncIOMotorClient
 import os
 
-from auth import get_password_hash
 from models import Role, UserInDB
-
-MONGO_URI = os.environ.get("MONGO_URI", "mongodb://localhost:27017")
+from database import db
 
 async def init_db():
     print("Connecting to MongoDB...")
-    client = AsyncIOMotorClient(MONGO_URI)
-    db = client.medical_ocr
+    # Using imported db from database.py
     
     # Check if users already exist
     count = await db.users.count_documents({})
